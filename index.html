@@ -1,0 +1,164 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Happy birthday, Aji</title>
+<meta name="claude:search" content="A birthday website. Swipe a football into the goal to open it, then browse a red and pink photo slideshow and read a letter and a Tamil verse.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,700;1,500&family=Noto+Serif+Tamil&display=swap" rel="stylesheet">
+<style>
+:root{--pitch:#8e0e2e;--chalk:#fff0f4;--red:#c1123f;--gold:#ffb3c7;--ink:#3d0a1a}
+*{box-sizing:border-box;margin:0}body{background:linear-gradient(160deg,#8e0e2e,#c9366b,#8e0e2e) fixed;color:var(--chalk);font:18px/1.7 "Playfair Display",serif;overflow-x:hidden}
+h1,h2{font-family:"Dancing Script",cursive;line-height:1.1;text-wrap:balance}h2{font-size:clamp(1.7rem,6vw,2.6rem);text-align:center}
+section{padding:64px 18px;max-width:900px;margin:auto}.note{text-align:center;color:var(--gold);margin:10px 0 26px}
+img,video{max-width:100%;display:block}
+button{font:700 1rem "Playfair Display",serif;border:0;border-radius:30px;padding:8px 22px;background:var(--gold);color:var(--ink);cursor:pointer}button:disabled{opacity:.35}
+#gate{position:fixed;inset:0;z-index:9;background:repeating-linear-gradient(#a3113a 0 70px,#c22456 70px 140px);touch-action:none;transition:opacity .7s,visibility .7s;text-align:center}
+#gate.open{opacity:0;visibility:hidden}
+#goal{position:absolute;top:9%;left:50%;translate:-50%;width:min(70%,340px);height:120px;border:7px solid #fff;border-bottom:0;background:repeating-linear-gradient(45deg,#fff5 0 1px,transparent 1px 14px),repeating-linear-gradient(-45deg,#fff5 0 1px,transparent 1px 14px)}
+#arc{position:absolute;top:calc(9% + 120px);left:5%;right:5%;border-top:4px solid #fff9;height:100px}
+#msg{position:absolute;top:46%;width:100%;padding:0 20px}
+#ball{position:absolute;bottom:17%;left:calc(50% - 40px);width:80px;height:80px;font-size:76px;line-height:80px;cursor:grab;user-select:none}
+#skip{position:absolute;bottom:5%;left:50%;translate:-50%;background:none;color:var(--chalk);text-decoration:underline;white-space:nowrap}
+header{display:grid;gap:28px;align-items:center;text-align:center;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+header h1{font-size:clamp(2.6rem,10vw,4.4rem);font-weight:800}
+.frame{background:#fff;color:var(--ink);padding:10px 10px 6px;rotate:2deg;max-width:380px;margin:auto;box-shadow:0 18px 40px #0007}
+#book{position:relative;width:min(100%,820px);height:min(72vh,560px);margin:auto;perspective:1800px}
+.page{position:absolute;inset:0;background:#fff7f9;color:var(--ink);overflow:auto;padding:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;text-align:center}
+.page>*{margin:auto 0}.ph{padding:12px;background:#fff}.ph img{width:100%;height:100%;object-fit:contain}.ph>img{margin:0;min-height:0}
+.page h3{font:800 1.5rem "Dancing Script",cursive;color:var(--red);margin-bottom:12px}
+.leaf,.base{position:absolute;top:0;bottom:0;right:0;width:100%}
+.leaf{transform-origin:left;transform-style:preserve-3d;transition:transform .9s}.leaf .back{transform:rotateY(180deg)}.leaf.t{transform:rotateY(-180deg);pointer-events:none}
+.spread .leaf,.spread .base{width:50%}.spread .leaf.t{pointer-events:auto}.spread .base.l{right:50%}
+.nav{display:flex;justify-content:center;gap:16px;align-items:center;margin-top:18px}
+.paper{background:#fff7f9;color:var(--ink);padding:clamp(22px,6vw,56px);border-top:10px solid var(--red)}.paper p{margin-bottom:16px}
+.verse{text-align:center;font:clamp(1rem,4vw,1.25rem)/2.3 "Noto Serif Tamil",serif;margin-top:26px}
+video{margin:auto;max-height:70vh;border:8px solid #fff}
+.note{font-style:italic}h1,h2{font-weight:700}
+#slider{max-width:520px;margin:auto;background:#fff7f9;color:var(--ink);border-radius:180px 180px 18px 18px;padding:14px;text-align:center;box-shadow:0 20px 50px #0006}
+#simg{width:100%;height:min(62vh,500px);object-fit:contain;background:#ffe0e9;border-radius:170px 170px 8px 8px;touch-action:pan-y}
+#cap{padding:14px 8px;min-height:300px}#cap h3{font:700 2rem "Dancing Script",cursive;color:var(--red)}#cap em{display:block;margin-top:12px;color:var(--red)}
+#slider .nav button{background:var(--red);color:#fff}
+.h{position:fixed;pointer-events:none;z-index:10;color:#ff8fb0;line-height:1}
+#load{position:fixed;inset:0;z-index:20;display:grid;place-content:center;background:#8e0e2e;font-size:90px;color:#ffb3c7}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+header,body>section{display:none;min-height:100vh;padding-bottom:110px}header.on{display:grid}body>section.on{display:block}
+#deck{position:fixed;bottom:0;left:0;right:0;z-index:8;display:flex;justify-content:center;align-items:center;gap:18px;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:#5c0820e6}
+#pre{position:fixed;inset:0;z-index:15;display:none;place-content:center;text-align:center;background:#8e0e2e;color:#ffd1dd;font-style:italic}#pre.on{display:grid}#teddy{width:190px;margin:0 auto 10px;animation:wob .6s ease-in-out infinite alternate}@keyframes wob{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-8px)}}
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:24px}.cards p{background:#fff7f9;color:var(--ink);padding:20px;border-radius:24px 24px 24px 4px}.cards b{display:block;color:var(--red);font:700 1.6rem 'Dancing Script',cursive}
+#sn,#count{display:none}.w{display:inline-block}
+</style></head><body>
+<div id="load" aria-label="Loading">♥</div>
+<div id="gate">
+ <div id="goal"></div><div id="arc"></div>
+ <div id="msg" aria-live="polite"><h2>Aji, one goal to open your gift</h2><p>Ball ah goal kulla swipe pannu ⬆️</p></div>
+ <div id="ball">⚽</div>
+ <button id="skip">Open without swiping</button>
+</div>
+<header><section style="padding-bottom:0"><h1>Happy birthday, my favourite</h1><p class="note">Indha naal full ah unakku dhaan, Aji 🤍</p></section>
+<section><figure class="frame"><img src="p3.jpg" alt="Ajith in a red sweater on his bike"><figcaption>Main character, full swag 😎</figcaption></figure></section></header>
+<section><h2>The Ajith timeline ♥</h2><p class="note">Little boy to the OG. Swipe the photo 💞</p>
+<div id="slider"><img id="simg" src="p0.jpg" alt=""><div id="cap" aria-live="polite"></div>
+<div class="nav"><button id="prev" aria-label="Previous photo">‹</button><span id="count"></span><button id="next" aria-label="Next photo">›</button></div></div></section>
+<section><h2>Wishes from around the world 🌍</h2><p class="note">Oru oru language-um 3 seconds</p><div class="paper" style="text-align:center;min-height:300px" aria-live="polite"><p id="lang"></p><p id="wish" dir="auto" style="font-size:clamp(1.8rem,8vw,3rem);line-height:1.6"></p><p style="font:700 2.6rem 'Dancing Script',cursive;color:var(--red)">Ajith 🎂</p><p id="wn"></p><button id="pause">Pause</button></div></section>
+<section><h2>Little things about Aji 🐼</h2><div class="cards">
+<p><b>The comment</b>Oru comment paathu text box open aachu. First message angirunthu dhaan.</p>
+<p><b>The water bottle</b>Unga class ku vantha junior ponnu, water bottle ketta kathai.</p>
+<p><b>Inaki enna nadanthuchu?</b>Niraya pesura oruthi, adha kekura oru nalla kaadhu.</p>
+<p><b>Genuine and kind</b>Others worth purinjikkalanaalum, respect and care kudukkura aal.</p>
+<p><b>Never give up</b>Ethana time vilunthalum, thirumba ezhunthu life build panra OG.</p>
+<p><b>Panda mode</b>Sleep na romba pudikkum. Disturb panna koodathu 😴</p></div></section>
+<section><h2>A wish for you</h2><p class="note">Sound on pannitu play pannu 🔊</p><video src="wish.mp4" controls playsinline preload="metadata"></video></section>
+<section><h2>Letter for Ajith, from ur junioree ✨💌</h2><p class="note">Porumaya padi, skip panna koodathu</p><article class="paper">
+<p>Enga irunthu start panrathu Aji...</p>
+<p>Aji en post ku panna comment irunthu start panlamaa... illa vacha water bottle ketu unga cls ku vantha junior ponnu kita jovial la pesuna senioreee kita irunthu start panlamaa!... not a friend in clg... but I had some good impression on you from theree (though ninga knjm scene nu thonum 😅)... and athunala thana ennavo... unga comment pathathum open panra text box sa nu... made a message for you firstt!... Ithuku munadi entha boy ku volunteer ra poitu msg panrathu and communicate panrathu la... en list laye ilaaa.. but I did it to you!... intha kathai la you know laaaa!</p>
+<p>When someone comes and ask you about me... the first thing which may comes to your mind is... ava niraya pesuvaa... ana the next phrase you should add is... enkita rombavee niraya pesuvaa... because 'inaki enna nadanthuchu theriyuma pa'... is always ur thing for mee!... as some where along the way you become the person where I can share... not share... I can pour everything!.. and also my ears and heart are widened to listen you.. like yours... all the care i grown in myself throughout my life still now... began to Care you more... ofc even without my concise... and i started trying to understand you in ways i want the lifetime to do it... and i hate giving you in hands of this unkind world alone as i had a fear that it May hurt you moree again. as it did.... so that I wanna be with you... to hold you in times you need... to wipe your tears... smile bigger with youu... Feeling protective by having you around me and finally live my life with you... May be athunala tha... the question 'இது என்ன உணர்வோ?'... came into my mind i think soo... atha vitruvom ippo!</p>
+<p>Ivlo eluthunathuku appromum innum knjm sollalameyy... innum niraya iruke nu enaku thondrathu thaa... ennoda care or affection towards you... my dear!... this letter is not only to cherish this birthday... but to cherish all your birthdays! Ungaaaa ella birthdays kum sethuu... Happy Birthday Aji Maa 🤍..! Unna Mari genuine and kind person laa... not even one in billion!... nee la Vera level yaa!.. the way you care others with respect even they didn't acknowledge it's worth... athu avlo painful but also you are being the same.. ithu la yarukumee varathu yaa... summa sollala... that is how I wanna say and how I felt..! And even a very good person will surely have a dark side and I want to know that side of yours tooo...!</p>
+<p>Finally... intha question kekama enaku intha letter fulfill agathuu paaa... 'na ungaluku spr ra dosa suttu thareee 😅😌... ninga enkuda lifelong iruka mudiyuma?'... Ithuku ippo answer thedala nanuu... but kidacha, it will be treasured!</p>
+<p>Eppovumee ninga happy ya irukanuum... my prayers and hugs! 🫂✨</p>
+<p style="text-align:right">With full of care,<br>Sowmi 🤍✨</p></article></section>
+<section><h2>Nee enakku yaar?</h2><p style="text-align:center"><button id="play" hidden>Play the song 🎵</button></p><p class="note">My own words illa, aana exactly ippadi dhaan feel pannen</p>
+<p class="verse">நான் உனக்கு யார்? என்று கேட்கிறாய்...<br>எப்படிச் சொல்வேன்?<br>நீ எனக்கு...<br>பேருந்தின் ஜன்னலோர இருக்கை,<br>பெருங்கனவின் நினைவிலுள்ள பகுதி,<br>பேசும் ஓவியம், பேசாத கவிதை,<br>படித்த புத்தகத்தின் அடிக்கோடிட்ட வரி,<br>பிடித்த உணவின் கடைசி வாய்,<br>கடந்து போகும் பாதையில்,<br>கடந்து போகாத தருணம். 🤍</p>
+<p class="note" style="margin-top:40px">Full time whistle. Happy birthday, Aji 🎂</p></section>
+<section><h2>Oru last question 🍽️</h2><div class="paper" style="text-align:center"><p>Na ungaluku super ah dosa suttu tharen 😅 Ninga enkuda lifelong iruka mudiyuma?</p><p>Answer ippo venaam. Kidacha, it will be treasured ✨</p><button id="dosa">Dosa ready ah? 🥞</button><p id="dr" aria-live="polite"></p></div></section>
+<audio id="song" src="song.mp3" loop preload="auto"></audio>
+<audio id="bg" src="bg.mp3" loop preload="auto"></audio>
+<nav id="deck"><button id="back">← Back</button><span id="sn"></span><button id="fwd">Next →</button></nav>
+<div id="pre" role="status"><svg id="teddy" viewBox="0 0 200 210" aria-hidden="true">
+<g fill="#c98a5a"><circle cx="55" cy="45" r="28"/><circle cx="145" cy="45" r="28"/><ellipse cx="100" cy="168" rx="52" ry="40"/><circle cx="100" cy="90" r="68"/></g>
+<g fill="#f6cfae"><circle cx="55" cy="45" r="15"/><circle cx="145" cy="45" r="15"/><ellipse cx="100" cy="112" rx="34" ry="27"/></g>
+<g fill="#ff7fa3" opacity=".7"><circle cx="55" cy="104" r="11"/><circle cx="145" cy="104" r="11"/></g>
+<g id="face" stroke="#3d0a1a" stroke-width="5" stroke-linecap="round" fill="none"></g>
+<ellipse cx="100" cy="101" rx="11" ry="8" fill="#3d0a1a"/>
+<text id="prop" x="100" y="192" font-size="54" text-anchor="middle"></text>
+<g fill="#c98a5a" stroke="#a96d42" stroke-width="3"><circle cx="60" cy="172" r="17"/><circle cx="140" cy="172" r="17"/></g></svg><span></span></div>
+<script src="gsap.min.js"></script>
+<script src="ScrollTrigger.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),gate=$('#gate'),ball=$('#ball');
+document.body.style.overflow='hidden';
+const open=()=>{gate.classList.add('open');document.body.style.overflow=''};
+$('#skip').onclick=open;
+let s,last,v,done;
+ball.onpointerdown=e=>{if(done)return;ball.setPointerCapture(e.pointerId);s={x:e.clientX,y:e.clientY};last={...s,t:e.timeStamp};v={x:0,y:0};ball.style.transition='none'};
+ball.onpointermove=e=>{if(!s)return;const d=Math.max(e.timeStamp-last.t,8);v={x:(e.clientX-last.x)/d,y:(e.clientY-last.y)/d};last={x:e.clientX,y:e.clientY,t:e.timeStamp};ball.style.translate=`${e.clientX-s.x}px ${e.clientY-s.y}px`};
+ball.onpointerup=ball.onpointercancel=()=>{if(!s)return;const r=ball.getBoundingClientRect(),g=$('#goal').getBoundingClientRect();
+ const cx=r.x+40,cy=r.y+40,ty=g.y+g.height/2,ahead=cy+v.y*350;
+ const tx=v.y<-.1?cx+v.x/v.y*(ty-cy):cx;
+ ball.style.transition='translate .55s ease-out,rotate .55s,scale .55s';
+ if(ahead<g.bottom&&tx>g.left&&tx<g.right){done=1;ball.style.translate=`${tx-ball.offsetLeft-40}px ${ty-ball.offsetTop-40}px`;ball.style.rotate='720deg';ball.style.scale='.6';$('#msg').innerHTML='<h2>GOAL! ⚽🎉</h2>';setTimeout(open,1300)}
+ else{ball.style.translate='0 0';$('#msg p').textContent='Miss aayiduchu! Innoru try 😄'}
+ s=null};
+const D=[
+['Little Boy','Just like other little boys of my age, my biggest desire is to get more cars, watching my favourite cartoons without sharing remote (fighting and battling and ending up with accepting what I get was not new for me even in my childhood).'],
+['First selfie','Hey! Here is my first selfie! Look, I was so handsome, right? Having two to three hair from one strand. This is Ajith on his good Hair era!'],
+['College vanthachu','Finally! Inimey Nammatha! College vanthachu, life inimey colourful macha! Bag potu calm ma irukkurathala, good boy nu ninachingala, ivan knjm bad boy sir! (Apdinu ellarum ninacha na enna ga panrathu).'],
+['Prime Ajith','Ajith on his prime! Pic epdi! Super laa... Studying what I like, caring for whom I need – life was good and somehow this smooth and good life is strange...!'],
+['Final year','Final year vanthachu! – Next pudichatha padikirom, job join panrom, manasukku pudicha ponna marriage panrom, gonna live my dream! Itha read pannitu, appadiye en photo parunga! Epdi, mind voice match agutha!'],
+['The OG Ajith','Meet my present version! Downfall, hairfall nu ellame paathachu! Still building my life from the scratch and that’s the OG Ajith – ethana time vilunthalum, the man who was never ready to give up. (But still a panda kutty who enjoys sleeping 🐼)']];
+const N=['Cute-u overload, appave hero look 🧸','Selfie king is born 🤳','Campus kulla style entry 🎒','Red la mass, bike la class ❤','Dream oda irukka paiyan ✨','Ippo irukka version dhaan best 🌷'];
+const img=$('#simg'),cap=$('#cap'),G=window.gsap,calm=matchMedia('(prefers-reduced-motion:reduce)').matches,move=G&&!calm;
+let n=0;
+const show=(dir=1)=>{img.src=`p${n}.jpg`;img.alt=D[n][0];cap.innerHTML=`<h3>${D[n][0]}</h3><p>${D[n][1]}</p><em>${N[n]}</em>`;$('#count').textContent=`${n+1} / 6`;
+ if(move){G.fromTo(img,{x:80*dir,opacity:0,scale:.92},{x:0,opacity:1,scale:1,duration:.7,ease:'power3.out'});split(cap);G.fromTo(cap.querySelectorAll('.w'),{y:14,opacity:0},{y:0,opacity:1,duration:.4,stagger:.03,delay:.2})}};
+const go=d=>{n=(n+d+6)%6;show(d);burst(img,8)};
+function burst(el,c){if(!move)return;const r=el.getBoundingClientRect();for(let i=0;i<c;i++){const x=heart(r.x+r.width/2,r.y+r.height/2);G.to(x,{x:G.utils.random(-180,180),y:G.utils.random(-220,100),rotation:G.utils.random(-60,60),opacity:0,duration:1.3,ease:'power2.out',onComplete:()=>x.remove()})}}
+function heart(x,y){const e=document.createElement('span');e.className='h';e.textContent=['♥','💗','💖','🌸'][Math.random()*4|0];e.style.cssText=`left:${x}px;top:${y}px;font-size:${14+Math.random()*24}px`;document.body.append(e);return e}
+$('#next').onclick=()=>go(1);$('#prev').onclick=()=>go(-1);
+let x0;img.ontouchstart=e=>x0=e.touches[0].clientX;img.ontouchend=e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(d<0?1:-1)};
+show();
+addEventListener('pointerdown',e=>{if(!move)return;const x=heart(e.clientX,e.clientY);G.to(x,{y:-90,scale:2,opacity:0,duration:1,onComplete:()=>x.remove()})});
+if(move){
+ if(window.ScrollTrigger)G.registerPlugin(ScrollTrigger);
+ G.to('#load',{scale:1.15,duration:.4,yoyo:true,repeat:3});G.to('#load',{autoAlpha:0,delay:1.6});
+ G.to('#ball',{y:-14,duration:.6,yoyo:true,repeat:-1,ease:'sine.inOut'});
+ setInterval(()=>{if(document.hidden)return;const x=heart(Math.random()*innerWidth,innerHeight);G.to(x,{y:-innerHeight-60,x:G.utils.random(-70,70),opacity:.2,duration:G.utils.random(5,9),ease:'none',onComplete:()=>x.remove()})},450);
+
+}else $('#load').remove();
+new MutationObserver((m,o)=>{if(gate.classList.contains('open')){o.disconnect();text(S[0]);bg.currentTime=0;bg.muted=false;bgm(0);burst(gate,50);if(move){G.from('header h1',{scale:.4,opacity:0,duration:1.2,ease:'elastic.out(1,.5)'});G.from('.frame',{rotation:-12,y:80,opacity:0,delay:.3,duration:1});G.to('.frame',{y:-10,delay:1.4,duration:2,yoyo:true,repeat:-1,ease:'sine.inOut'})}}}).observe(gate,{attributes:true});
+const W=`English:Happy birthday|Tamil:பிறந்தநாள் வாழ்த்துகள்|Hindi:जन्मदिन मुबारक|Telugu:పుట్టినరోజు శుభాకాంక్షలు|Malayalam:ജന്മദിനാശംസകൾ|Kannada:ಹುಟ್ಟುಹಬ್ಬದ ಶುಭಾಶಯಗಳು|Marathi:वाढदिवसाच्या शुभेच्छा|Bengali:শুভ জন্মদিন|Gujarati:જન્મદિવસની શુભકામનાઓ|Punjabi:ਜਨਮਦਿਨ ਮੁਬਾਰਕ|Odia:ଜନ୍ମଦିନର ଶୁଭେଚ୍ଛା|Assamese:শুভ জন্মদিন|Urdu:سالگرہ مبارک|Nepali:जन्मदिनको शुभकामना|Sinhala:සුභ උපන්දිනයක්|Sanskrit:जन्मदिनस्य शुभाशयाः|Konkani:वाडदिसाच्यो शुभेच्छा|Arabic:عيد ميلاد سعيد|Persian:تولدت مبارک|Turkish:Doğum günün kutlu olsun|Hebrew:יום הולדת שמח|Chinese:生日快乐|Cantonese:生日快樂|Japanese:お誕生日おめでとう|Korean:생일 축하해|Thai:สุขสันต์วันเกิด|Vietnamese:Chúc mừng sinh nhật|Indonesian:Selamat ulang tahun|Malay:Selamat hari jadi|Filipino:Maligayang kaarawan|Burmese:မွေးနေ့မှာ ပျော်ရွှင်ပါစေ|Khmer:រីករាយថ្ងៃកំណើត|Lao:ສຸກສັນວັນເກີດ|Mongolian:Төрсөн өдрийн мэнд хүргэе|French:Joyeux anniversaire|Spanish:Feliz cumpleaños|Portuguese:Feliz aniversário|Italian:Buon compleanno|German:Alles Gute zum Geburtstag|Dutch:Gefeliciteerd met je verjaardag|Swedish:Grattis på födelsedagen|Norwegian:Gratulerer med dagen|Danish:Tillykke med fødselsdagen|Finnish:Hyvää syntymäpäivää|Icelandic:Til hamingju með afmælið|Irish:Lá breithe shona duit|Welsh:Penblwydd hapus|Scottish Gaelic:Co-là breith sona dhut|Breton:Deiz-ha-bloaz laouen|Basque:Zorionak|Catalan:Per molts anys|Galician:Feliz aniversario|Latin:Felix dies natalis|Esperanto:Feliĉan naskiĝtagon|Greek:Χρόνια πολλά|Russian:С днём рождения|Ukrainian:З днем народження|Belarusian:З днём нараджэння|Polish:Wszystkiego najlepszego|Czech:Všechno nejlepší k narozeninám|Slovak:Všetko najlepšie k narodeninám|Slovene:Vse najboljše za rojstni dan|Croatian:Sretan rođendan|Serbian:Срећан рођендан|Macedonian:Среќен роденден|Bulgarian:Честит рожден ден|Romanian:La mulți ani|Hungarian:Boldog születésnapot|Albanian:Gëzuar ditëlindjen|Lithuanian:Su gimtadieniu|Latvian:Daudz laimes dzimšanas dienā|Estonian:Palju õnne sünnipäevaks|Maltese:Għeluq sninek it-tajjeb|Luxembourgish:Alles Guddes fir däi Gebuertsdag|Afrikaans:Veels geluk met jou verjaarsdag|Swahili:Heri ya siku ya kuzaliwa|Zulu:Halala ngosuku lwakho lokuzalwa|Amharic:መልካም ልደት|Somali:Dhalasho wanaagsan|Hausa:Barka da ranar haihuwa|Yoruba:Ẹ ku ọjọ ibi|Armenian:Ծնունդդ շնորհավոր|Georgian:გილოცავ დაბადების დღეს|Azerbaijani:Ad günün mübarək|Kazakh:Туған күніңмен|Uzbek:Tugʻilgan kuning bilan|Kyrgyz:Туулган күнүң менен|Haitian Creole:Bòn fèt|Hawaiian:Hauʻoli lā hānau|Maori:Rā whānau ki a koe`.split('|').map(x=>x.split(':'));
+const S=[...document.querySelectorAll('body>header,body>section')],caps=['Surprise load aaguthu','Aji photos varuthu','World full ah wish panraanga','Chinna chinna vishayam','Video ready aaguthu','Letter open aaguthu','Kavithai ezhuthuthu','Dosa maavu ready aaguthu'];
+let c=0,w=0,timer,busy,paused;
+const word=()=>{$('#lang').textContent=W[w][0];$('#wish').textContent=W[w][1];$('#wn').textContent=`${w+1} / ${W.length} languages`;if(move)G.fromTo(['#lang','#wish'],{y:20,opacity:0},{y:0,opacity:1,duration:.5})};
+const run=()=>{clearInterval(timer);if(S[c].querySelector('#wish')&&!paused)timer=setInterval(()=>{w=(w+1)%W.length;word()},3000)};
+const au=$('#song'),pb=$('#play');
+const song=on=>{if(!on){au.pause();return}au.currentTime=0;au.muted=false;au.play().then(()=>pb.hidden=true).catch(()=>pb.hidden=false)};
+pb.onclick=()=>song(true);
+function slide(i){song(i===6);S.forEach((s,k)=>s.classList.toggle('on',k===i));c=i;scrollTo(0,0);$('#sn').textContent=`${i+1} / ${S.length}`;$('#back').disabled=!i;$('#fwd').textContent=i===S.length-1?'Replay':'Next →';const v=$('video');if(!S[i].contains(v))v.pause();run();text(S[i]);if(move)G.from(S[i].querySelectorAll('figure,#slider,.paper,.cards p,video'),{y:40,opacity:0,stagger:.1,duration:.7})}
+// preloader before every slide
+const eye=(x,t)=>({o:`<circle cx="${x}" cy="80" r="5" fill="#3d0a1a"/>`,big:`<circle cx="${x}" cy="79" r="9" fill="#3d0a1a"/><circle cx="${x+3}" cy="76" r="2" fill="#fff" stroke="none"/>`,happy:`<path d="M${x-9} 83q9-12 18 0"/>`,sleep:`<path d="M${x-9} 78q9 10 18 0"/>`})[t];
+const M={smile:'<path d="M84 118q16 14 32 0"/>',wow:'<ellipse cx="100" cy="124" rx="8" ry="10" fill="#3d0a1a"/>',tongue:'<path d="M84 118q16 14 32 0"/><path d="M94 125q6 16 13 0z" fill="#ff5c86" stroke="none"/>',tiny:'<path d="M93 121q7 6 14 0"/>'};
+// per slide: left eye, right eye, mouth, prop
+const T=[['big','big','wow','🎁'],['o','happy','smile','📸'],['big','big','smile','🌍'],['sleep','sleep','tiny','🐼'],['big','big','wow','🎬'],['happy','happy','tiny','💌'],['sleep','sleep','smile','🎵'],['happy','happy','tongue','🥞']];
+function teddy(i){const[l,r,m,p]=T[i];$('#face').innerHTML=eye(72,l)+eye(128,r)+M[m];$('#prop').textContent=p}
+// split into words (not letters, so Tamil stays intact)
+function split(el){[...el.childNodes].forEach(n=>{if(n.nodeType===1&&!n.classList.contains('w'))return split(n);if(n.nodeType!==3||!n.textContent.trim())return;const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t.trim())return f.append(t);const s=document.createElement('span');s.className='w';s.textContent=t;f.append(s)});n.replaceWith(f)})}
+function words(root,sel,from,gap){if(!move)return;root.querySelectorAll(sel).forEach(el=>{split(el);G.fromTo(el.querySelectorAll('.w'),from,{y:0,x:0,opacity:1,scale:1,rotation:0,duration:.6,stagger:gap,ease:'back.out(2)'})})}
+function text(s){words(s,'h1,h2',{y:40,opacity:0,rotation:8},.12);words(s,'.note',{x:-14,opacity:0},.07);words(s,'.verse',{y:16,opacity:0},.22);words(s,'.cards b,#dosa',{scale:0,opacity:0},.1);words(s,'.cards p,.paper>p:not(#wish):not(#lang)',{opacity:0},.015)}
+// background song: every slide except the 7th, and quiet while the video plays
+const bg=$('#bg'),vid=$('video');
+function bgm(i){if(i===6||!vid.paused&&i===4)bg.pause();else if(bg.paused)bg.play().catch(()=>{})}
+vid.addEventListener('play',()=>bg.pause());['pause','ended'].forEach(t=>vid.addEventListener(t,()=>bgm(c)));
+['pointerup','click'].forEach(t=>addEventListener(t,e=>{if(e.target.closest('video,#deck'))return;if(gate.classList.contains('open'))bgm(c);else{bg.muted=true;bg.play().catch(()=>{})}}));
+function load(i){if(busy)return;busy=1;clearInterval(timer);au.pause();bgm(i);if(i===6){au.muted=true;au.play().catch(()=>{})}$('#pre span').textContent=caps[i]+'…';teddy(i);$('#pre').classList.add('on');setTimeout(()=>{$('#pre').classList.remove('on');slide(i);busy=0},1800)}
+$('#fwd').onclick=()=>load((c+1)%S.length);$('#back').onclick=()=>c&&load(c-1);
+$('#pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Play':'Pause';run()};
+$('#dosa').onclick=e=>{$('#dr').textContent='Ready! Chutney, sambar ellam ready 🥞💖';burst(e.target,30)};
+word();slide(0);
+</script></body></html>
